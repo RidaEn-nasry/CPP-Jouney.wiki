@@ -194,8 +194,7 @@ int (lowest)
 some examples we get the drill <br>
 ```
 std::cout << 1 + 5.6 << std::endl;
-```
-since both of operands exist in priority list (remember that at least one of them should exist) we convert the one with the lowest priority to the one with the highest priority. in this case what ???? `double` so our expression will first be changed to `1.0 + 5.6` then evaluate to `6.6`. <br>
+``` since both of operands exist in priority list (remember that at least one of them should exist) we convert the one with the lowest priority to the one with the highest priority. in this case what ???? `double` so our expression will first be changed to `1.0 + 5.6` then evaluate to `6.6`. <br>
 another example:
 ```
  char c = 'a'; // 97
