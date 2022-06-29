@@ -158,16 +158,60 @@ fuck!!!! that was a long road, i mean fuck!!!, you better bookmark this page as 
 **TIP:** Don't use a narrowing implicit conversion (if necessary use an explicit one instead) for the sake of your co-brogrammers and your future self and in case you don't read your code twice, fuck your co-brogrammers use whatever you want. <br>
 
 👙 **Data loss and Precision loss** <br>
-We've already mentioned and re-mentioned data loss but not precision loss, first when we talk about precision lost we mainly we talk about fractional part in decimals (number.fraction) , so the name speaks for itself, we may or may not loss some digits from the fractional part of our result when doing a narrowing conversion of floating-point numbers , example:
+We've already mentioned and re-mentioned data loss but not precision loss, first when we talk about precision loss we mainly talk about fractional part in decimals (number.fraction) , so the name speaks for itself, we may or may not loss some digits from the fractional part of our result when doing a narrowing conversion of floating-point numbers , example:
 ```
 float f = 0.12346789 // we're out range normally the float can represent up to 7 fractional digits
 std::cout << f << std::endl;
 ```
 ```
- $ 0.1234567
+ $ 0.1234567 // we lost last 2 digits
 ```
 
-🖕 Arithmetic conversion: 
+🖕 **Arithmetic conversion:** <br>
+To put you on context, consider the following
+```
+std::cout << 5 + 2.4 << std::endl;
+```
+An arithmetic operation needs to take place, however the 2 operands are dissimilar, so the compiler again needs to do a type conversion before calculating the result. so concluding an implicit (remember we still in implicit) arithmetic conversion takes place by the compiler automatically when a binary operator necessitate 2 operands of the same type.<br>
+Those are the operators that requires 2 similar types: <br>
+> `+, -, * , /, %,<, >, <=, >=, ==, !=, &, ^, |, ?:` <br>
+
+**The rules of the arithmetic conversion are simple:** <br>
+First here's one more list to add to your collection <br>
+```
+long double (highest)
+double
+float 
+unsigned long long 
+long 
+unsigned int 
+int (lowest)
+
+```
+-> Listen compiler if one of the operands is in the priority list (above) convert the guy to the type of the highest prioritised <br>
+
+-> else if none of them are in the list, promote them both to `int` <br>
+some examples we get the drill <br>
+```
+std::cout << 1 + 5.6 << std::endl;
+```
+since both of operands exist in priority list (remember that at least one of them should exist) we convert the one with the lowest priority to the one with the highest priority. in this case what ???? `double` so our expression will first be changed to `1.0 + 5.6` then evaluate to `6.6`. <br>
+another example:
+```
+ char c = 'a'; // 97
+ short s = 1; // 1
+
+ std::cout << sizeof(c + s) << std::endl; 
+ std::cout << sizeof(c + s) << std::endl;
+```
+```
+ $ 4 
+ $ 98 
+```
+output 4 means that our result is a 4bytes `int` which conclude that the addition is done between `int`'s which again conclude our `short` and `char` have been converted to 2 `int`'s before calculation. <br>
 
 
+#  Stone 0.1 🗿
+
+## Explicite type conversion
 
