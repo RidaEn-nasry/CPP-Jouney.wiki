@@ -194,7 +194,8 @@ int (lowest)
 some examples we get the drill <br>
 ```
 std::cout << 1 + 5.6 << std::endl;
-``` since both of operands exist in priority list (remember that at least one of them should exist) we convert the one with the lowest priority to the one with the highest priority. in this case what ???? `double` so our expression will first be changed to `1.0 + 5.6` then evaluate to `6.6`. <br>
+``` 
+since both of operands exist in priority list (remember that at least one of them should exist) we convert the one with the lowest priority to the one with the highest priority. in this case what ???? `double` so our expression will first be changed to `1.0 + 5.6` then evaluate to `6.6`. <br>
 another example:
 ```
  char c = 'a'; // 97
@@ -208,9 +209,4 @@ another example:
  $ 98 
 ```
 output 4 means that our result is a 4bytes `int` which conclude that the addition is done between `int`'s which again conclude our `short` and `char` have been converted to 2 `int`'s before calculation. <br>
-
-
-#  Stone 0.1 🗿
-
-## Explicite type conversion
 
